@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hija del aire</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav-footer.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">Natalia Beytia Ψ</a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="tiradas.html">Tiradas</a></li>
+      <li><a href="agenda.html">Agendar</a></li>
+      <li><a href="formulario.html">Contacto</a></li>
+      <li><a href="shop.html" class="nav-active">Tienda</a></li>
+      <li>
+        <button class="nav-cart" id="navCartBtn">
+           Carrito
+          <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-main btn-checkout" id="btnCheckout">Ir al pago</button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="shop-hero">
+    <div class="eyebrow">Herramientas para tu práctica</div>
+    <h1>La tienda</h1>
+    <p>Mazos, cristales y accesorios seleccionados para enriquecer tu lectura de tarot.</p>
+  </section>
+
+  <!-- ════════════════════════════════════
+       TIENDA
+  ════════════════════════════════════ -->
+  <section class="shop-section">
+    <div class="shop-filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="mazos">Mazos</button>
+      <button class="filter-btn" data-filter="cristales">Cristales</button>
+      <button class="filter-btn" data-filter="accesorios">Accesorios</button>
+    </div>
+
+    <!-- Los productos se inyectan por JS desde data.js -->
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <p class="shop-note">
+      ¿Buscas algo específico? <a href="formulario.html">Escríbenos</a> y lo conseguimos para ti.
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 YoPresencia — Natalia Beytia ᓚᘏᗢ Robinson Barriga</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

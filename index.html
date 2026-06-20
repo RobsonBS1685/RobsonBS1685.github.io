@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hija del aire</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav-footer.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/shop.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════
+       NAV
+  ════════════════════════════════════ -->
+  <nav class="nav">
+    <a href="index.html" class="logo">Natalia beytia Ψ</a>
+    <ul>
+      <li><a href="index.html" class="nav-active">Inicio</a></li>
+      <li><a href="tiradas.html">Tiradas</a></li>
+      <li><a href="agenda.html">Agendar</a></li>
+      <li><a href="formulario.html">Contacto</a></li>
+      <li><a href="shop.html">Tienda</a></li>
+      <li>
+        <button class="nav-cart" id="navCartBtn">Carrito
+          <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Drawer del carrito -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-main btn-checkout" id="btnCheckout">Ir al pago</button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-badge">Arcanos Mayores — Tirada Clásica</div>
+    <h1>Deja que las cartas<br><em>iluminen tu camino</em></h1>
+    <div class="contenedor">
+    <img src="images/imagen.jpg" alt="Imagen">
+      <img src="images/misc/hero.jpg" alt="Tarot"
+           onerror="this.style.display='none'"
+           style="border-radius:8px;opacity:0.85">
+    </div>
+
+    <p>Una tirada de tres cartas para explorar el pasado, el presente y lo que está por venir.</p>
+    <div class="hero-actions">
+      <button class="btn-main" id="btnComenzar">Comenzar mi lectura</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       STRIP DE STATS
+  ════════════════════════════════════ -->
+  <div class="strip">
+    <div class="strip-item">
+      <span class="strip-num">☿</span>
+      <h3>Arcanos mayores</h3>
+      <p>Mazo completo barajado en cada lectura personal.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">4</span>
+      <h3>Tipos de tirada</h3>
+      <p>Clásica, Sí/No, Amor y Cruz Celta disponibles.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">𓂀</span>
+      <h3>Cartas invertidas</h3>
+      <p>Lecturas con matices profundos e interpretación completa.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       TIRADA CLÁSICA (3 CARTAS)
+  ════════════════════════════════════ -->
+  <section class="reading-section" id="lectura">
+    <div class="eyebrow">Tu tirada del día</div>
+    <h2 class="sec-h2">Tres cartas para ti</h2>
+    <p class="sec-hint" id="readingHint">Haz clic en comenzar para barajar las cartas</p>
+
+    <div class="pos-row" style="grid-template-columns: repeat(3,1fr)">
+      <div class="pos-tag">Pasado</div>
+      <div class="pos-tag">Presente</div>
+      <div class="pos-tag">Futuro</div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid" style="grid-template-columns: repeat(3,1fr)"></div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-eyebrow">Interpretación de tu tirada</div>
+      <div class="rule-deco"><span>—</span></div>
+      <div class="result-text" id="resultText"></div>
+      <button class="btn-ghost" id="btnReset" style="margin-top:1.5rem">Nueva lectura</button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       TIPOS DE TIRADA (preview)
+  ════════════════════════════════════ -->
+  <section class="tiradas-preview">
+    <div class="eyebrow">Explora más</div>
+    <h2 class="sec-h2">Todas las tiradas</h2>
+    <p class="sec-hint">Cada tipo de consulta revela un ángulo diferente</p>
+
+    <div class="tiradas-grid">
+      <a href="tiradas.html#sino" class="tirada-preview-card">
+        <div class="tpc-icon">Ⅹ</div>
+        <div class="tpc-name">Sí o No</div>
+        <p class="tpc-desc">Una respuesta clara para una pregunta concreta.</p>
+      </a>
+      <a href="tiradas.html#amor" class="tirada-preview-card">
+        <div class="tpc-icon">♡</div>
+        <div class="tpc-name">Amor</div>
+        <p class="tpc-desc">Cinco cartas para explorar tu vida amorosa.</p>
+      </a>
+      <a href="tiradas.html#celta" class="tirada-preview-card">
+        <div class="tpc-icon">✦</div>
+        <div class="tpc-name">Cruz Celta</div>
+        <p class="tpc-desc">Diez cartas para una lectura profunda y completa.</p>
+      </a>
+      <a href="tiradas.html#guia" class="tirada-preview-card">
+        <div class="tpc-icon">☽</div>
+        <div class="tpc-name">Carta Guía</div>
+        <p class="tpc-desc">Una carta como consejo y energía del día.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       GUÍA
+  ════════════════════════════════════ -->
+  <section class="guia-section" id="guia">
+    <div class="eyebrow">Aprende a leer el tarot</div>
+    <h2 class="sec-h2" style="margin-bottom:3rem">¿Cómo funciona una tirada?</h2>
+    <div class="guia-grid">
+      <div class="guia-card">
+        <div class="guia-num">01</div>
+        <h3>Baraja y pregunta</h3>
+        <p>Concéntrate en una pregunta o situación antes de revelar tus cartas. La intención guía la lectura.</p>
+      </div>
+      <div class="guia-card">
+        <div class="guia-num">02</div>
+        <h3>Revela cada carta</h3>
+        <p>Descubre una a una las cartas: pasado, presente y futuro, en ese orden.</p>
+      </div>
+      <div class="guia-card">
+        <div class="guia-num">03</div>
+        <h3>Lee el mensaje</h3>
+        <p>Observa si las cartas están derechas o invertidas. Cada posición aporta un matiz diferente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       CTA
+  ════════════════════════════════════ -->
+  <section class="cta-section">
+    <p class="cta-sub">¿Quieres una lectura personalizada?</p>
+    <h2 class="cta-h2">Agenda tu sesión presencial</h2>
+    <a href="agenda.html" class="btn-main">Reservar hora</a>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 YoPresencia — Natalia Beytia ᓚᘏᗢ Robinson Barriga</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

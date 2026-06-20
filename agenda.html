@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hija del aire</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav-footer.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/agenda.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">Natalia beytia Ψ</a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="tiradas.html">Tiradas</a></li>
+      <li><a href="agenda.html" class="nav-active">Agendar</a></li>
+      <li><a href="formulario.html">Contacto</a></li>
+      <li><a href="shop.html">Tienda</a></li>
+      <li>
+          <button class="nav-cart" id="navCartBtn">
+           Carrito
+          <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-main btn-checkout" id="btnCheckout">Ir al pago</button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="form-hero">
+    <div class="eyebrow">Sesiones presenciales</div>
+    <h1>Agenda tu lectura</h1>
+    <p>Vive una experiencia de tarot personalizada, en un espacio íntimo y sagrado. Presencial o por videollamada.</p>
+  </section>
+
+  <!-- ════════════════════════════════════
+       LAYOUT: INFO + FORMULARIO
+  ════════════════════════════════════ -->
+  <div class="agenda-layout">
+
+    <!-- Columna info -->
+    <div class="agenda-info">
+      <h2>Lo que te espera</h2>
+
+      <div class="agenda-detail">
+        <div class="agenda-detail-icon"></div>
+        <div class="agenda-detail-text">
+          <h4>Sesión individual</h4>
+          <p>Una hora contigo, en un espacio de escucha y presencia. Sin juicios, con profundidad.</p>
+        </div>
+      </div>
+
+      <div class="agenda-detail">
+        <div class="agenda-detail-icon"></div>
+        <div class="agenda-detail-text">
+          <h4>Modalidades</h4>
+          <p>Presencial en Santiago o videollamada. Tú eliges lo que te acomoda más.</p>
+        </div>
+      </div>
+
+      <div class="agenda-detail">
+        <div class="agenda-detail-icon"></div>
+        <div class="agenda-detail-text">
+          <h4>Horarios</h4>
+          <p>Lunes a viernes 10:00–19:00 · Sábados 10:00–14:00 · Domingos cerrado.</p>
+        </div>
+      </div>
+
+      <div class="agenda-tipos">
+        <h3>Tipos de sesión</h3>
+        <div class="tipo-item">
+          <span class="tipo-nombre">Tirada clásica (30 min)</span>
+          <span class="tipo-precio">$15.000</span>
+        </div>
+        <div class="tipo-item">
+          <span class="tipo-nombre">Tirada de amor (45 min)</span>
+          <span class="tipo-precio">$20.000</span>
+        </div>
+        <div class="tipo-item">
+          <span class="tipo-nombre">Cruz Celta completa (60 min)</span>
+          <span class="tipo-precio">$28.000</span>
+        </div>
+        <div class="tipo-item">
+          <span class="tipo-nombre">Sesión libre (90 min)</span>
+          <span class="tipo-precio">$38.000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna formulario -->
+    <div>
+      <form class="agenda-form" id="agendaForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="agNombre">Nombre</label>
+            <input type="text" id="agNombre" placeholder="Nombre completo" autocomplete="name">
+            <span class="field-error" id="errNombre"></span>
+          </div>
+          <div class="form-group">
+            <label for="agTelefono">Teléfono</label>
+            <input type="tel" id="agTelefono" placeholder="+56 9 ..." autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="agEmail">Correo electrónico</label>
+          <input type="email" id="agEmail" placeholder="correo@ejemplo.com" autocomplete="email">
+          <span class="field-error" id="errEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="agTipo">Tipo de sesión</label>
+          <select id="agTipo">
+            <option value="">Selecciona una opción</option>
+            <option value="clasica">Tirada clásica (30 min) — $15.000</option>
+            <option value="amor">Tirada de amor (45 min) — $20.000</option>
+            <option value="celta">Cruz Celta (60 min) — $28.000</option>
+            <option value="libre">Sesión libre (90 min) — $38.000</option>
+          </select>
+          <span class="field-error" id="errTipo"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="agModalidad">Modalidad</label>
+          <select id="agModalidad">
+            <option value="presencial">Presencial — Santiago</option>
+            <option value="videollamada">Videollamada</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha">Fecha deseada</label>
+          <input type="date" id="fecha">
+          <span class="field-error" id="errFecha"></span>
+          <span class="calendar-hint">Disponible lunes a sábado</span>
+        </div>
+
+        <div class="form-group">
+          <label>Horario preferido</label>
+          <div class="horarios-grid" id="horariosGrid">
+            <p style="font-size:0.78rem;color:var(--text-faint);grid-column:1/-1">
+              Selecciona primero una fecha para ver los horarios disponibles.
+            </p>
+          </div>
+          <input type="hidden" id="horaSeleccionada" name="hora">
+          <span class="field-error" id="errHora"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="agMensaje">¿Hay algo que quieras contarme antes? (opcional)</label>
+          <textarea id="agMensaje" rows="3" placeholder="Contexto o pregunta principal de tu sesión..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-main btn-form">Solicitar reserva</button>
+      </form>
+
+      <div class="form-success" id="agendaSuccess">
+        <div class="rule-deco"><span>✦</span></div>
+        <p>¡Tu solicitud fue recibida! Te confirmaremos la reserva por correo en las próximas horas.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 YoPresencia — Natalia Beytia ᓚᘏᗢ Robinson Barriga</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/agenda.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

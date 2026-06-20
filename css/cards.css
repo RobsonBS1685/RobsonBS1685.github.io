@@ -1,0 +1,368 @@
+/* ============================================================
+   CARDS.CSS — Estilos de cartas de tarot (reverso, frente, animaciones)
+   ============================================================ */
+
+/* --- Layout de posiciones --- */
+.pos-row {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.pos-tag {
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  font-weight: 500;
+}
+
+/* --- Grid de cartas --- */
+.cards-grid {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Carta base */
+.tarot-card {
+  width: 100%;
+  aspect-ratio: 2 / 3.5;
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+  /* SIN transform-style:preserve-3d aquí — evita que .invertida rote el reverso antes del flip */
+}
+.tarot-card:not(.revealed):hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+.tarot-card.revealed {
+  cursor: default;
+  box-shadow: 0 12px 28px rgba(92,74,112,0.1);
+}
+
+/* Flip animation */
+.tarot-card .card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.tarot-card.revealed .card-inner { transform: rotateY(180deg); }
+
+/* Invertida: solo rota la imagen, el texto permanece normal */
+.tarot-card.invertida.revealed .card-front {
+  transform: rotateY(180deg); /* frente normal, solo la img rota */
+}
+.tarot-card.invertida.revealed .card-img,
+.tarot-card.invertida.revealed .cf-glyph {
+  transform: rotate(180deg);
+}
+
+/* Reverso */
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--purple-bg);
+  gap: 0.8rem;
+  backface-visibility: hidden;
+}
+.back-pattern {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--purple-mist);
+  border-radius: 4px;
+  opacity: 0.3;
+}
+.back-diamond {
+  width: 32px; height: 32px;
+  border: 1px solid var(--purple-mist);
+  transform: rotate(45deg);
+  position: relative;
+  z-index: 1;
+}
+.back-line {
+  width: 50%; height: 1px;
+  background: var(--purple-faint);
+  position: relative; z-index: 1;
+}
+.back-lbl {
+  font-size: 0.52rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  font-weight: 500;
+  position: relative; z-index: 1;
+}
+
+/* Imagen de reverso personalizada */
+.card-back img.back-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+/* Frente */
+.card-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.5rem 0.5rem 0.6rem;
+  background: var(--bg-card);
+  gap: 0.2rem;
+  text-align: center;
+  backface-visibility: hidden;
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+
+/* Imagen de la carta — ocupa la mayor parte del frente */
+.card-img {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 3px;
+  display: block;
+}
+
+/* Glifo decorativo cuando no hay imagen */
+.cf-glyph {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  color: var(--purple-light);
+  font-style: italic;
+  line-height: 1;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-num {
+  font-size: 0.48rem;
+  letter-spacing: 0.18em;
+  color: var(--purple-mist);
+  font-weight: 500;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.cf-accent {
+  width: 20px; height: 1px;
+  background: var(--purple-mist);
+  flex-shrink: 0;
+}
+.cf-name {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  color: var(--purple-dark);
+  font-weight: 600;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+.cf-meaning {
+  font-size: 0.58rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+  font-style: italic;
+  font-weight: 300;
+  flex-shrink: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cf-rev {
+  font-size: 0.46rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   RESULT BOX (interpretación)
+   ============================================================ */
+.result-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.2rem;
+  text-align: center;
+  display: none;
+  animation: fadeUp 0.5s ease both;
+}
+.result-box.show { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+.result-text {
+  font-family: var(--font-serif);
+  font-size: 0.97rem;
+  color: #5a5070;
+  line-height: 2;
+  font-style: italic;
+  font-weight: 400;
+}
+.result-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--purple-pale);
+  font-style: italic;
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+}
+.dot-pulse {
+  display: flex; gap: 4px;
+}
+.dot-pulse span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--purple-mist);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+.dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   SÍ / NO — estilos especiales
+   ============================================================ */
+.sino-result {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-style: italic;
+  margin: 1rem 0 0.5rem;
+}
+.sino-result.si  { color: #7a9a7a; }
+.sino-result.no  { color: var(--error); }
+.sino-result.quiz { color: var(--purple-pale); }
+
+/* ============================================================
+   CARTA GUÍA — estilos especiales
+   ============================================================ */
+.guia-card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.guia-single-card {
+  width: 200px;
+}
+
+/* ============================================================
+   CRUZ CELTA — layout especial 10 cartas
+   ============================================================ */
+/* .celta-layout definido abajo en sección Cruz Celta */
+.celta-card-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.celta-pos-label {
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+}
+/* Cruz Celta: grid-column / grid-row
+   Col: 1=izq extremo, 2=izq centro, 3=centro, 4=der centro, 5=der extremo
+   Row: 1=arriba, 2=centro-alto, 3=centro-bajo, 4=abajo
+   Carta 2 (cruzada): se superpone visualmente sobre carta 1 con transform solo en la imagen */
+/* Cruz Celta layout — 4 columnas x 4 filas, sin rotaciones
+   Col 1: izq extremo | Col 2: cruz (pos 2) | Col 3: eje central | Col 4: pilar derecho */
+.celta-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, auto);
+  gap: 0.5rem 0.4rem;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 2rem;
+}
+.celta-card-wrap[data-pos="1"]  { grid-column: 2; grid-row: 2; }
+.celta-card-wrap[data-pos="2"]  { grid-column: 1; grid-row: 2; }
+.celta-card-wrap[data-pos="3"]  { grid-column: 2; grid-row: 1; }
+.celta-card-wrap[data-pos="4"]  { grid-column: 3; grid-row: 2; }
+.celta-card-wrap[data-pos="5"]  { grid-column: 2; grid-row: 3; }
+.celta-card-wrap[data-pos="6"]  { grid-column: 2; grid-row: 4; }
+.celta-card-wrap[data-pos="7"]  { grid-column: 4; grid-row: 4; }
+.celta-card-wrap[data-pos="8"]  { grid-column: 4; grid-row: 3; }
+.celta-card-wrap[data-pos="9"]  { grid-column: 4; grid-row: 2; }
+.celta-card-wrap[data-pos="10"] { grid-column: 4; grid-row: 1; }
+
+/* ============================================================
+   TIRADA AMOR — 5 cartas en arco
+   ============================================================ */
+.amor-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.amor-pos-labels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+/* ============================================================
+   PROPORCIONES UNIFORMES — todas las cartas igual de altas
+   ============================================================ */
+/* Grid 3 cartas (tirada clásica) */
+.cards-grid .tarot-card {
+  width: 100%;
+}
+/* Grid 5 cartas (amor) */
+.amor-grid .tarot-card {
+  width: 100%;
+}
+/* Carta guía: ancho fijo centrado */
+.guia-single-card,
+#wrapGuia .tarot-card {
+  width: 180px;
+}
+/* Carta sí/no: ancho fijo centrado */
+#gridSiNo .tarot-card {
+  width: 160px;
+}
+/* Cruz celta: cartas uniformes dentro del grid */
+.celta-layout .tarot-card {
+  width: 100%;
+}

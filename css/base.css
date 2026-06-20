@@ -1,0 +1,163 @@
+/* ============================================================
+   BASE.CSS — Reset, variables CSS, tipografía global
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap');
+
+/* --- Variables globales --- */
+:root {
+  --bg:        #f5f0eb;
+  --bg-card:   #fff;
+  --bg-soft:   #faf7f3;
+  --bg-nav:    #ebeaf4;
+  --border:    #e8e2d8;
+  --border-soft: #ddd6e8;
+
+  --purple-dark:  #2e2438;
+  --purple-mid:   #5c4a70;
+  --purple-light: #7a5c9a;
+  --purple-pale:  #a08cbf;
+  --purple-mist:  #c4b0d8;
+  --purple-faint: #ede8f0;
+  --purple-bg:    #f5f0f8;
+
+  --text-main:    #3a3040;
+  --text-soft:    #8c85a0;
+  --text-muted:   #9a90a8;
+  --text-faint:   #b0a8c0;
+  --text-pale:    #c0b8ce;
+
+  --gold:   #c4a882;
+  --error:  #b07080;
+
+  --font-serif: 'Playfair Display', serif;
+  --font-sans:  'Jost', sans-serif;
+
+  --radius: 8px;
+  --shadow-card: 0 16px 40px rgba(92,74,112,0.09);
+  --shadow-hover: 0 20px 40px rgba(92,74,112,0.14);
+  --transition: 0.25s ease;
+}
+
+/* --- Reset --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; }
+
+/* --- Utilidades tipográficas --- */
+.eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.sec-h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--purple-dark);
+  text-align: center;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+
+.sec-hint {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* --- Botones globales --- */
+.btn-main {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--purple-mid);
+  color: var(--bg-soft);
+  border: none;
+  padding: 1rem 2.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
+  display: inline-block;
+}
+.btn-main:hover { background: #4a3a5a; transform: translateY(-2px); }
+
+.btn-ghost {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-soft);
+  padding: 0.7rem 2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 400;
+  transition: border-color var(--transition), color var(--transition);
+}
+.btn-ghost:hover { border-color: var(--purple-mid); color: var(--purple-mid); }
+
+/* --- Divisor decorativo --- */
+.rule-deco {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.rule-deco::before,
+.rule-deco::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.rule-deco span {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--purple-mist);
+  font-style: italic;
+}
+
+/* --- Footer global --- */
+.footer {
+  text-align: center;
+  padding: 2.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+.footer p {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--text-pale);
+  font-weight: 300;
+}
+.contenedor{
+    display: flex;
+    flex-direction: column; /* coloca elementos en columna */
+    align-items: center;    /* centra horizontalmente */
+    margin-bottom: 60px;
+}
+
+.contenedor img{
+    width: 600px;
+}

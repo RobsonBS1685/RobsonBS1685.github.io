@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hija del aire</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav-footer.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/tiradas.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="logo">Natalia beytia Ψ</a>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="tiradas.html" class="nav-active">Tiradas</a></li>
+      <li><a href="agenda.html">Agendar</a></li>
+      <li><a href="formulario.html">Contacto</a></li>
+      <li><a href="shop.html">Tienda</a></li>
+      <li>
+        <button class="nav-cart" id="navCartBtn">
+          Carrito
+          <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-main btn-checkout" id="btnCheckout">Ir al pago</button>
+    </div>
+  </aside>
+
+  <!-- ════════════════════════════════════
+       HERO
+  ════════════════════════════════════ -->
+  <section class="tiradas-hero">
+    <div class="eyebrow">Consulta el tarot</div>
+    <h1>Elige tu tirada</h1>
+    <p>Cada tipo de lectura abre una ventana diferente hacia tu interior. Elige la que resuene con tu pregunta.</p>
+  </section>
+
+  <!-- ════════════════════════════════════
+       TABS
+  ════════════════════════════════════ -->
+  <div class="tiradas-tabs">
+    <button class="tab-btn active" data-tab="clasica">Clásica (3 cartas)</button>
+    <button class="tab-btn" data-tab="sino">Sí o No</button>
+    <button class="tab-btn" data-tab="amor">Amor</button>
+    <button class="tab-btn" data-tab="celta">Cruz Celta</button>
+    <button class="tab-btn" data-tab="guia">Carta Guía</button>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PANEL: CLÁSICA
+  ════════════════════════════════════ -->
+  <div class="tirada-panel active" id="panel-clasica">
+    <div class="tirada-intro">
+      <div class="eyebrow">Pasado · Presente · Futuro</div>
+      <h2 class="sec-h2">Tirada Clásica</h2>
+      <p>La tirada de tres cartas es la más usada en el tarot. Cada carta ilumina un momento en el tiempo y te da una visión completa de tu situación.</p>
+      <button class="btn-main" id="btnComenzar">Comenzar mi lectura</button>
+    </div>
+
+    <p class="sec-hint" id="readingHint"></p>
+
+    <div class="pos-row" style="grid-template-columns: repeat(3,1fr)">
+      <div class="pos-tag">Pasado</div>
+      <div class="pos-tag">Presente</div>
+      <div class="pos-tag">Futuro</div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid" style="grid-template-columns: repeat(3,1fr)"></div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-eyebrow">Interpretación de tu tirada</div>
+      <div class="rule-deco"><span>—</span></div>
+      <div class="result-text" id="resultText"></div>
+      <button class="btn-ghost" id="btnReset" style="margin-top:1.5rem">Nueva lectura</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PANEL: SÍ O NO
+  ════════════════════════════════════ -->
+  <div class="tirada-panel" id="panel-sino">
+    <div class="tirada-intro">
+      <div class="eyebrow">Una pregunta · Una respuesta</div>
+      <h2 class="sec-h2">Tirada Sí o No</h2>
+      <p>Formula tu pregunta en tu mente de forma clara y concreta. Una sola carta te dará la orientación que buscas.</p>
+      <button class="btn-main" id="btnSiNo">Consultar</button>
+    </div>
+
+    <div id="gridSiNo" style="display:flex;justify-content:center;margin:1.5rem 0;min-height:220px"></div>
+
+    <div class="result-box" id="resultSiNo"></div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PANEL: AMOR
+  ════════════════════════════════════ -->
+  <div class="tirada-panel" id="panel-amor">
+    <div class="tirada-intro">
+      <div class="eyebrow">Cinco cartas · Una historia de amor</div>
+      <h2 class="sec-h2">Tirada de Amor</h2>
+      <p>Cinco cartas revelan los distintos aspectos de tu vida amorosa: tu rol, el de tu pareja o interés, la conexión, los desafíos y el potencial.</p>
+      <button class="btn-main" id="btnAmor">Iniciar tirada de amor</button>
+    </div>
+
+    <div id="labelsAmor"></div>
+    <div id="gridAmor" class="amor-grid"></div>
+
+    <div class="result-box" id="resultAmor"></div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PANEL: CRUZ CELTA
+  ════════════════════════════════════ -->
+  <div class="tirada-panel" id="panel-celta">
+    <div class="tirada-intro">
+      <div class="eyebrow">Diez cartas · Lectura completa</div>
+      <h2 class="sec-h2">Cruz Celta</h2>
+      <p>La Cruz Celta es la tirada más completa del tarot. Diez posiciones exploran el pasado, presente, futuro, influencias internas y externas y el resultado final.</p>
+      <button class="btn-main" id="btnCelta">Comenzar Cruz Celta</button>
+    </div>
+
+    <div id="layoutCelta" class="celta-layout"></div>
+
+    <div class="result-box" id="resultCelta"></div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       PANEL: CARTA GUÍA
+  ════════════════════════════════════ -->
+  <div class="tirada-panel" id="panel-guia">
+    <div class="tirada-intro">
+      <div class="eyebrow">Tu energía del día</div>
+      <h2 class="sec-h2">Carta Guía</h2>
+      <p>Una carta seleccionada para ti como consejo y energía del día. Úsala como punto de contemplación para tus decisiones de hoy.</p>
+      <button class="btn-main" id="btnGuia">Recibir mi carta del día</button>
+    </div>
+
+    <div id="wrapGuia" style="display:flex;justify-content:center;margin:1.5rem 0"></div>
+
+    <div class="result-box" id="resultGuia"></div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 YoPresencia — Natalia Beytia ᓚᘏᗢ Robinson Barriga</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/tirada-sino.js"></script>
+  <script src="js/tirada-amor.js"></script>
+  <script src="js/tirada-celta.js"></script>
+  <script src="js/tirada-guia.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

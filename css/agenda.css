@@ -1,0 +1,207 @@
+/* ============================================================
+   AGENDA.CSS — Formulario de agenda y contacto
+   ============================================================ */
+
+/* --- Hero genérico de formularios --- */
+.form-hero {
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.form-hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  color: var(--purple-dark);
+  margin-bottom: 1rem;
+}
+.form-hero p {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  max-width: 380px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* --- Sección de formulario --- */
+.form-section {
+  padding: 4rem 2rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* --- Agenda: dos columnas --- */
+.agenda-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+@media (max-width: 700px) { .agenda-layout { grid-template-columns: 1fr; } }
+
+/* Info sidebar */
+.agenda-info { padding-top: 0.5rem; }
+.agenda-info h2 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--purple-dark);
+  font-weight: 400;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.agenda-detail {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+.agenda-detail-icon { font-size: 1.1rem; margin-top: 0.1rem; }
+.agenda-detail-text h4 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--purple-dark);
+  margin-bottom: 0.2rem;
+  letter-spacing: 0.04em;
+}
+.agenda-detail-text p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.agenda-tipos { margin-top: 1.5rem; }
+.agenda-tipos h3 {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+.tipo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.tipo-item:last-child { border-bottom: none; }
+.tipo-nombre { color: var(--purple-dark); font-weight: 400; }
+.tipo-precio {
+  font-family: var(--font-serif);
+  color: var(--purple-mid);
+  font-style: italic;
+}
+
+/* --- Formulario genérico --- */
+.contact-form, .agenda-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start; /* cada campo arranca desde el top, sin estirarse */
+}
+
+.form-group {
+  margin-bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.form-group label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a6a8a;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s, background 0.2s;
+  font-weight: 300;
+  outline: none;
+  width: 100%;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-pale); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--purple-pale); background: var(--bg-card); }
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a08cbf' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.field-error {
+  font-size: 0.7rem;
+  color: var(--error);
+  margin-top: 0.3rem;
+  min-height: 1rem;
+  font-weight: 300;
+}
+.btn-form { width: 100%; margin-top: 0.5rem; padding: 1.1rem; }
+
+.form-success { display: none; text-align: center; margin-top: 1.5rem; }
+.form-success.show { display: block; }
+.form-success p {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--purple-light);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* Calendario visual simple */
+.calendar-hint {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+/* Horarios disponibles */
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.horario-btn {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.horario-btn:hover { border-color: var(--purple-pale); color: var(--purple-mid); }
+.horario-btn.selected { background: var(--purple-mid); color: #fff; border-color: var(--purple-mid); }
+.horario-btn.ocupado { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }

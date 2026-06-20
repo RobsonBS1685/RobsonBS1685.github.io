@@ -1,0 +1,191 @@
+/* ============================================================
+   HERO.CSS — Hero, strip de stats, sección CTA
+   ============================================================ */
+
+.hero {
+  text-align: center;
+  padding: 6rem 2rem 5.5rem;
+  background: var(--bg-soft);
+  
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.63rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  border: 1px solid var(--purple-faint);
+  padding: 0.38rem 1.2rem;
+  border-radius: 40px;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 400;
+  color: var(--purple-dark);
+  line-height: 1.2;
+  margin-bottom: 3.2rem;
+  font-style: italic;
+}
+.hero h1 em { color: var(--purple-light); font-style: italic; }
+
+.hero-img-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.hero-img-wrap img { width: 520px; max-width: 90vw; }
+
+.hero p {
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  line-height: 1.9;
+  max-width: 380px;
+  margin: 0 auto 2rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* --- Strip de estadísticas --- */
+.strip {
+  display: flex;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.strip-item {
+  flex: 1;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.strip-item:last-child { border-right: none; }
+.strip-num {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--purple-mist);
+  
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.strip-item h3 {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--purple-dark);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+.strip-item p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+/* --- Tiradas preview en index --- */
+.tiradas-preview {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+.tiradas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+.tirada-preview-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.2rem;
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-decoration: none;
+  display: block;
+}
+.tirada-preview-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card);
+}
+.tpc-icon {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: rgb(142, 192, 188);
+ 
+  margin-bottom: 0.8rem;
+}
+.tpc-name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--purple-dark);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+.tpc-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.6; font-weight: 300; }
+
+/* --- CTA section --- */
+.cta-section {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.cta-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--purple-pale);
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+.cta-h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  color: var(--purple-dark);
+  font-weight: 400;
+  margin-bottom: 2rem;
+}
+
+/* --- Guía section --- */
+.guia-section {
+  background: var(--bg-card);
+  padding: 5rem 2rem;
+  border-top: 1px solid var(--border);
+}
+.guia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.guia-card {
+  padding: 1.8rem;
+  border: 1px solid var(--purple-faint);
+  border-radius: var(--radius);
+}
+.guia-num {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--purple-mist);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+.guia-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--purple-dark);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+.guia-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; font-weight: 300; }
